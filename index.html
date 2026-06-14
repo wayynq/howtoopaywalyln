@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wawayne - Payment</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#FEF2F7;
+--main:#F6A5C9;
+--dark:#E889B5;
+--white:#FFFFFF;
+--glow:rgba(246,165,201,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Mitr',sans-serif;}
+body{
+background:var(--bg);
+display:flex;
+justify-content:center;
+position:relative;
+overflow-x:hidden;
+min-height:100vh;
+}
+/* Floating Emojis Background Animation */
+.floating-emojis {
+position:fixed;
+top:0;left:0;width:100%;height:100%;
+pointer-events:none;
+z-index:0;
+overflow:hidden;
+}
+.floating-emoji {
+position:absolute;
+font-size:16px;
+opacity:0.25;
+animation:floatUp 12s linear infinite;
+}
+@keyframes floatUp {
+0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+10% { opacity: 0.25; }
+90% { opacity: 0.25; }
+100% { transform: translateY(-5vh) rotate(360deg); opacity: 0; }
+}
+.container{
+max-width:500px;
+width:100%;
+padding:20px 15px 40px;
+position:relative;
+z-index:1;
+}
+.center{text-align:center;}
+.top-image{
+width:100%;
+max-width:320px;
+border-radius:20px;
+overflow:hidden;
+margin:0 auto 15px;
+box-shadow:0 6px 20px var(--glow);
+}
+.top-image img{width:100%;height:auto;display:block;}
+.fb-info{
+color:var(--dark);
+font-size:15px;
+margin-bottom:25px;
+font-weight:400;
+}
+
+/* Cat Ears Box Component */
+.cat-box-container {
+position: relative;
+margin-top: 25px;
+margin-bottom: 20px;
+}
+.cat-ears {
+position: absolute;
+top: -12px;
+left: 25px;
+display: flex;
+gap: 30px;
+z-index: 2;
+}
+.cat-ear {
+width: 20px;
+height: 15px;
+background: var(--main);
+border-top-left-radius: 50% 100%;
+border-top-right-radius: 50% 100%;
+position: relative;
+}
+.cat-ear::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 4px;
+width: 12px;
+height: 9px;
+background: #fff;
+border-top-left-radius: 50% 100%;
+border-top-right-radius: 50% 100%;
+}
+.cat-box {
+background: var(--white);
+border-radius: 20px;
+padding: 18px 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+border: 2px solid var(--main);
+display: flex;
+justify-content: space-between;
+align-items: center;
+position: relative;
+z-index: 1;
+}
+
+/* Main Big Box Component */
+.main-box{
+background:var(--white);
+border-radius:20px;
+padding:25px 20px;
+margin-bottom:25px;
+box-shadow:0 8px 20px rgba(0,0,0,0.05);
+border:2px solid var(--main);
+}
+.payment-row {
+background:#fffcfd;
+padding:15px;
+border-radius:15px;
+border: 1px dashed var(--main);
+margin-bottom:15px;
+display:flex;
+justify-content:between;
+align-items:center;
+}
+.payment-info {
+flex: 1;
+}
+.payment-label {
+font-size: 12px;
+color: var(--dark);
+opacity: 0.8;
+display: block;
+margin-bottom: 2px;
+}
+.payment-number {
+font-size: 18px;
+font-weight: 500;
+color: var(--dark);
+letter-spacing: 0.5px;
+}
+
+/* Utilities */
+.note-text {
+color: var(--dark);
+font-size: 15px;
+}
+.account-name-footer {
+text-align: center;
+color: var(--dark);
+font-size: 14px;
+margin-top: 15px;
+padding-top: 10px;
+border-top: 1px solid #ffeef5;
+font-weight: 500;
+}
+.copy-btn {
+background: var(--main);
+color: #fff;
+border: none;
+padding: 6px 14px;
+border-radius: 15px;
+font-size: 12px;
+font-family: 'Mitr', sans-serif;
+cursor: pointer;
+transition: all 0.2s ease;
+flex-shrink: 0;
+box-shadow: 0 3px 8px var(--glow);
+}
+.copy-btn:active {
+transform: scale(0.95);
+background: var(--dark);
+}
+.bottom-warning {
+text-align: center;
+color: var(--dark);
+font-size: 13px;
+line-height: 1.6;
+padding: 0 10px;
+font-weight: 400;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Emojis Background -->
+<div class="floating-emojis">
+  <div class="floating-emoji" style="left:10%; animation-delay:0s; animation-duration:14s;">🎀</div>
+  <div class="floating-emoji" style="left:25%; animation-delay:2s; animation-duration:18s;">💗</div>
+  <div class="floating-emoji" style="left:40%; animation-delay:5s; animation-duration:15s;">🍥</div>
+  <div class="floating-emoji" style="left:55%; animation-delay:1s; animation-duration:16s;">🩷</div>
+  <div class="floating-emoji" style="left:70%; animation-delay:4s; animation-duration:13s;">🎀</div>
+  <div class="floating-emoji" style="left:85%; animation-delay:3s; animation-duration:17s;">❕</div>
+  <div class="floating-emoji" style="left:15%; animation-delay:7s; animation-duration:15s;">🩷</div>
+  <div class="floating-emoji" style="left:80%; animation-delay:6s; animation-duration:14s;">💗</div>
+</div>
+
+<div class="container">
+  <!-- Top Section Image & FB -->
+  <div class="center">
+    <div class="top-image">
+      <img src="https://i.postimg.cc/V66xvbDf/mi-m-ch-x-320-20260506210812.png" alt="Payment Header">
+    </div>
+    <div class="fb-info">
+      facebook : kirazx ィ ۦ เท่านั้นค่ะ ㅠ ㅠ
+    </div>
+  </div>
+
+  <!-- Cat Ears Note Box -->
+  <div class="cat-box-container">
+    <div class="cat-ears">
+      <div class="cat-ear"></div>
+      <div class="cat-ear"></div>
+    </div>
+    <div class="cat-box">
+      <span class="note-text">N𑄝te sℓip : wawaylynluvy ♡</span>
+      <button class="copy-btn" onclick="copyText('wawaylynluvy ♡')">copy</button>
+    </div>
+  </div>
+
+  <!-- Main Big Payment Box -->
+  <div class="main-box">
+    <!-- Channel 1: True money wallet -->
+    <div class="payment-row">
+      <div class="payment-info">
+        <span class="payment-label">True money wallet ♡</span>
+        <span class="payment-number">0855016728</span>
+      </div>
+      <button class="copy-btn" onclick="copyText('0855016728')">copy</button>
+    </div>
+
+    <!-- Channel 2: K plus -->
+    <div class="payment-row">
+      <div class="payment-info">
+        <span class="payment-label">K plus ♡</span>
+        <span class="payment-number">2303396198</span>
+      </div>
+      <button class="copy-btn" onclick="copyText('2303396198')">copy</button>
+    </div>
+
+    <!-- Box Footer Account Name -->
+    <div class="account-name-footer">
+      Name acc𑄝unt : Nabhassorn Sri* / นภัสสร ศรี*
+    </div>
+  </div>
+
+  <!-- Bottom Warning Text -->
+  <div class="bottom-warning">
+    🎀 เช็คชื่อบัญชีก่อนโอน หากโอนผิดไม่รับผิดชอบใดๆทั้งสิ้นนะคะ🫶🏻
+  </div>
+</div>
+
+<!-- JavaScript Copy Functionality -->
+<script>
+function copyText(textToCopy) {
+  navigator.clipboard.writeText(textToCopy).then(function() {
+    // Optional: Alert or visual feedback when successfully copied
+    alert('คัดลอกเรียบร้อยแล้วค่ะ: ' + textToCopy);
+  }).catch(function(err) {
+    // Fallback for older devices/browsers
+    const el = document.createElement('textarea');
+    el.value = textToCopy;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    alert('คัดลอกเรียบร้อยแล้วค่ะ: ' + textToCopy);
+  });
+}
+</script>
+
+</body>
+</html>
+
